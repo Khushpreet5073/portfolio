@@ -35,7 +35,7 @@ function NetworkNodes({ count = 80 }) {
       posArray[i * 3] += velocities[i].x;
       posArray[i * 3 + 1] += velocities[i].y;
       posArray[i * 3 + 2] += velocities[i].z;
-      
+
       if (Math.abs(posArray[i * 3]) > 10) velocities[i].x *= -1;
       if (Math.abs(posArray[i * 3 + 1]) > 10) velocities[i].y *= -1;
       if (Math.abs(posArray[i * 3 + 2]) > 5) velocities[i].z *= -1;
@@ -52,7 +52,7 @@ function NetworkNodes({ count = 80 }) {
         const dy = posArray[i * 3 + 1] - posArray[j * 3 + 1];
         const dz = posArray[i * 3 + 2] - posArray[j * 3 + 2];
         const distSq = dx * dx + dy * dy + dz * dz;
-        
+
         if (distSq < 15) {
           lineArray[lineIndex++] = posArray[i * 3];
           lineArray[lineIndex++] = posArray[i * 3 + 1];
@@ -63,12 +63,12 @@ function NetworkNodes({ count = 80 }) {
         }
       }
     }
-    
+
     // Fill the rest with 0s to avoid drawing old lines
     for (let i = lineIndex; i < maxLines * 6; i++) {
       lineArray[i] = 0;
     }
-    
+
     lineAttr.needsUpdate = true;
     lines.current.geometry.setDrawRange(0, lineIndex / 3);
   });
