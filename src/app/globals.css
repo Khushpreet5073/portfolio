@@ -38,38 +38,70 @@
   --primary: #0a192f; /* Navy */
   --primary-foreground: #ffffff;
   
-  --secondary: #e2e8f0; /* Slate 200 */
+  --secondary: #f1f5f9; /* Slate 100 */
   --secondary-foreground: #0f172a; /* Slate 900 */
   
-  --accent: #2563eb; /* Blue 600 */
+  --accent: #0284c7; /* Sky 600 */
   --accent-foreground: #ffffff;
   
-  --muted: #f1f5f9; /* Slate 100 */
+  --muted: #f8fafc; /* Slate 50 */
   --muted-foreground: #64748b; /* Slate 500 */
   
   --border: #e2e8f0; 
 }
 
 .dark {
-  --background: #0a192f; /* Navy deep background instead of slate 900 */
+  --background: #060913; /* Very Deep Navy/Black */
   --foreground: #f8fafc; /* Slate 50 */
   
-  --primary: #cbd5e1; /* Slate 300 */
+  --primary: #e2e8f0; /* Slate 200 */
   --primary-foreground: #020617;
   
-  --secondary: #1e293b; /* Slate 800 */
+  --secondary: rgba(30, 41, 59, 0.5); /* translucent slate 800 */
   --secondary-foreground: #f8fafc;
   
-  --accent: #3b82f6; /* Blue 500 */
+  --accent: #0ea5e9; /* Sky 500 */
   --accent-foreground: #ffffff;
   
-  --muted: #172a45; /* Lighter Navy */
+  --muted: rgba(15, 23, 42, 0.6); /* translucent navy */
   --muted-foreground: #94a3b8; /* Slate 400 */
   
-  --border: #1e293b; 
+  --border: rgba(51, 65, 85, 0.5); /* translucent border */
 }
 
 body {
   background-color: var(--background);
   color: var(--foreground);
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-blue-500 via-cyan-400 to-violet-500;
+  }
+  
+  .glass-card {
+    @apply bg-background/60 dark:bg-[#0f172a]/40 backdrop-blur-xl border border-white/20 dark:border-white/10 shadow-[0_8px_32px_0_rgba(31,38,135,0.07)] dark:shadow-[0_8px_32px_0_rgba(0,0,0,0.3)];
+  }
+
+  .glass-card-hover {
+    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_32px_0_rgba(31,38,135,0.15)] dark:hover:shadow-[0_8px_32px_0_rgba(14,165,233,0.15)] hover:border-cyan-500/30 dark:hover:border-cyan-500/30;
+  }
+
+  /* Scientific Grid Pattern */
+  .bg-grid {
+    background-size: 40px 40px;
+    background-image: 
+      linear-gradient(to right, rgba(100, 116, 139, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(100, 116, 139, 0.05) 1px, transparent 1px);
+  }
+  
+  .dark .bg-grid {
+    background-image: 
+      linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  }
+
+  .glow-button {
+    @apply relative overflow-hidden transition-all duration-300 hover:shadow-[0_0_20px_rgba(14,165,233,0.4)];
+  }
 }

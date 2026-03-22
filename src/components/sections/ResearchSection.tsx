@@ -71,25 +71,45 @@ export function ResearchSection() {
     setExpandedId(expandedId === id ? null : id);
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.15 }
+    }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } }
+  };
+
   return (
     <SectionWrapper id="research" title="Research Experience">
-      <div className="grid gap-6">
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        className="grid gap-6"
+      >
         {researchData.map((item) => (
-          <div 
+          <motion.div 
+            variants={cardVariants}
             key={item.id} 
-            className="bg-background border border-border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow"
+            className="glass-card glass-card-hover rounded-xl overflow-hidden"
           >
             <div 
               className="p-6 md:p-8 cursor-pointer flex justify-between items-start gap-4 group"
               onClick={() => toggleExpand(item.id)}
             >
               <div className="flex gap-4 md:gap-6 items-start">
-                <div className="hidden sm:flex bg-secondary/50 p-3 rounded-lg border border-border/50 group-hover:bg-secondary transition-colors">
+                <div className="hidden sm:flex bg-secondary/30 p-3 rounded-lg border border-border/20 group-hover:bg-accent/20 transition-colors">
                   {item.icon}
                 </div>
                 <div>
                   <div className="text-sm text-accent font-medium mb-2 uppercase tracking-wider">{item.category}</div>
-                  <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-2 group-hover:text-primary transition-colors">
+                  <h3 className="text-xl md:text-2xl font-heading font-bold text-foreground mb-2 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-400 transition-all duration-300">
                     {item.title}
                   </h3>
                   <p className="text-muted-foreground line-clamp-2 md:line-clamp-none">
@@ -98,7 +118,7 @@ export function ResearchSection() {
                 </div>
               </div>
               <button 
-                className="mt-2 p-2 rounded-full hover:bg-secondary transition-colors text-muted-foreground"
+                className="mt-2 p-2 rounded-full group-hover:bg-accent/10 transition-colors text-muted-foreground"
                 aria-label="Toggle details"
               >
                 <motion.div
@@ -117,9 +137,9 @@ export function ResearchSection() {
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden bg-secondary/10"
+                  className="overflow-hidden bg-secondary/10 backdrop-blur-md"
                 >
-                  <div className="p-6 md:p-8 border-t border-border grid md:grid-cols-2 gap-8">
+                  <div className="p-6 md:p-8 border-t border-border/30 grid md:grid-cols-2 gap-8">
                     <div className="space-y-6">
                       <div>
                         <h4 className="font-semibold text-foreground mb-2">Problem Statement</h4>
@@ -131,15 +151,15 @@ export function ResearchSection() {
                       </div>
                       <div>
                         <h4 className="font-semibold text-foreground mb-2">Tools & Tech</h4>
-                        <p className="text-sm font-medium text-primary bg-primary/10 inline-block px-3 py-1 rounded-md mt-1">{item.details.tools}</p>
+                        <p className="text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-cyan-600 inline-block px-3 py-1 rounded-md mt-1 shadow-sm">{item.details.tools}</p>
                       </div>
                     </div>
                     
                     <div className="space-y-6">
                       <div>
                         <h4 className="font-semibold text-foreground mb-2">Key Outcome</h4>
-                        <div className="bg-background border border-border p-4 rounded-lg">
-                          <p className="text-foreground/80 text-sm leading-relaxed">{item.details.outcome}</p>
+                        <div className="bg-background/40 border border-white/5 p-4 rounded-lg">
+                          <p className="text-foreground/90 text-sm leading-relaxed">{item.details.outcome}</p>
                         </div>
                       </div>
                       <div>
@@ -151,9 +171,9 @@ export function ResearchSection() {
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </SectionWrapper>
   );
 }

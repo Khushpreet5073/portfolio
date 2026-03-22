@@ -1,3 +1,6 @@
+"use client";
+
+import { motion } from "framer-motion";
 import { SectionWrapper } from "@/components/layout/SectionWrapper";
 import { FolderGit2, ArrowUpRight } from "lucide-react";
 
@@ -26,44 +29,61 @@ export function ProjectsSection() {
     }
   ];
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
+  };
+
+  const cardVariants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: "easeOut" as const } }
+  };
+
   return (
     <SectionWrapper id="projects" title="Projects">
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <motion.div 
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-50px" }}
+        className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8"
+      >
         {projects.map((project, i) => (
-          <div 
+          <motion.div 
+            variants={cardVariants}
             key={i} 
-            className="group flex flex-col justify-between bg-background border border-border rounded-xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300"
+            className="glass-card glass-card-hover group flex flex-col justify-between rounded-xl p-6 md:p-8"
           >
             <div>
-              <div className="flex justify-between items-start mb-4">
-                <div className="p-2 bg-secondary rounded-lg text-primary">
-                  <FolderGit2 size={24} />
+              <div className="flex justify-between items-start mb-6">
+                <div className="p-3 bg-accent/10 rounded-xl text-accent group-hover:bg-accent/20 transition-colors">
+                  <FolderGit2 size={28} />
                 </div>
                 <a href={project.link} className="text-muted-foreground hover:text-accent transition-colors" aria-label={`View ${project.title}`}>
-                  <ArrowUpRight size={20} />
+                  <ArrowUpRight size={22} className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
                 </a>
               </div>
-              <div className="text-xs font-semibold tracking-wider uppercase text-accent mb-2">
+              <div className="text-xs font-semibold tracking-wider uppercase text-accent mb-3">
                 {project.category}
               </div>
-              <h3 className="text-xl font-heading font-bold text-foreground mb-3 group-hover:text-primary transition-colors">
+              <h3 className="text-xl font-heading font-bold text-foreground mb-3 group-hover:text-transparent group-hover:bg-clip-text group-hover:bg-gradient-to-r group-hover:from-blue-400 group-hover:to-cyan-400 transition-all duration-300">
                 {project.title}
               </h3>
-              <p className="text-muted-foreground text-sm leading-relaxed mb-6">
+              <p className="text-muted-foreground text-sm leading-relaxed mb-8">
                 {project.description}
               </p>
             </div>
             
-            <div className="flex flex-wrap gap-2 mt-auto pt-4 border-t border-border/50">
+            <div className="flex flex-wrap gap-2 mt-auto pt-5 border-t border-border/30">
               {project.techStack.map((tech, j) => (
-                <span key={j} className="text-xs font-medium text-foreground/70 bg-secondary/50 px-2.5 py-1 rounded-md border border-border/50">
+                <span key={j} className="text-xs font-medium text-foreground/80 bg-secondary/40 px-3 py-1.5 rounded-md border border-white/5">
                   {tech}
                 </span>
               ))}
             </div>
-          </div>
+          </motion.div>
         ))}
-      </div>
+      </motion.div>
     </SectionWrapper>
   );
 }
